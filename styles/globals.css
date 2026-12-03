@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  :root {
+    /* Exact Apple blue #0071e3 → hsl(210 100% 44.5%) */
+    --apple-blue: #0071e3;
+    --apple-blue-hover: #0077ed;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+    --primary: 210 100% 44.5%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 95.9%;
+    --secondary-foreground: 0 0% 11%;
+    --muted: 240 4% 95.9%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 210 100% 44.5%;
+    --accent-foreground: 0 0% 100%;
+    --brand: 210 100% 44.5%;
+    --brand-foreground: 0 0% 100%;
+    --link: 210 100% 44.5%;
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 92%;
+    --ring: 210 100% 44.5%;
+    --radius: 0.75rem;
+    --apple-gray: 240 4% 95.9%;
+    --apple-ink: 0 0% 11%;
+    --chart-1: 210 100% 44.5%;
+    --chart-2: 0 0% 20%;
+    --chart-3: 210 70% 70%;
+    --chart-4: 0 0% 55%;
+    --chart-5: 210 40% 80%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --apple-blue: #2997ff;
+    --apple-blue-hover: #2997ff;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 210 100% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 210 100% 58%;
+    --accent-foreground: 0 0% 100%;
+    --brand: 210 100% 58%;
+    --brand-foreground: 0 0% 100%;
+    --link: 210 100% 65%;
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 210 100% 58%;
+    --apple-gray: 0 0% 10%;
+    --apple-ink: 0 0% 96%;
+    --chart-1: 210 100% 58%;
+    --chart-2: 0 0% 85%;
+    --chart-3: 210 60% 40%;
+    --chart-4: 0 0% 45%;
+    --chart-5: 210 30% 30%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Text",
+      "SF Pro Display",
+      "Segoe UI",
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.011em;
+    font-feature-settings: "kern";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--apple-blue) 22%, transparent);
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Display",
+      "SF Pro Text",
+      "Segoe UI",
+      Helvetica,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .maxContainer {
+    @apply mx-auto w-full max-w-[980px] px-5 md:px-6;
+  }
+  .maxContainerWide {
+    @apply mx-auto w-full max-w-[1120px] px-5 md:px-8;
+  }
+  .apple-surface {
+    background-color: hsl(var(--apple-gray));
+  }
+  .text-link {
+    color: var(--apple-blue);
+  }
+  .text-link:hover {
+    color: var(--apple-blue-hover);
+  }
+  .bg-brand {
+    background-color: var(--apple-blue);
+  }
+  .text-brand {
+    color: var(--apple-blue);
+  }
+  .flexBetween {
+    @apply flex items-center justify-between;
+  }
+  .flexCenter {
+    @apply flex items-center justify-center;
+  }
+  .auth-field {
+    @apply h-12 w-full border-0 bg-transparent px-4 text-[17px] outline-none placeholder:text-[#86868b] focus-visible:outline-none;
+  }
+  .auth-field-group {
+    @apply overflow-hidden rounded-xl bg-white ring-1 ring-black/[0.08] dark:bg-[#1c1c1e] dark:ring-white/10;
+  }
+}
+
+.price-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 4px solid var(--apple-blue);
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25);
+  cursor: pointer;
+}
+
+.price-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border: 4px solid var(--apple-blue);
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25);
+  cursor: pointer;
+}
+
+.price-slider::-moz-range-track {
+  background: transparent;
+}
+
+.price-field {
+  -moz-appearance: textfield;
+}
+
+.price-field::-webkit-outer-spin-button,
+.price-field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.28);
+  border-radius: 999px;
+}

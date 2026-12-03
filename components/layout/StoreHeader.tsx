@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import ThemeToggle from "@/context/theme/theme-toggle";
-import { useAppSelector } from "@/api/reduxHook";
+import { useAppSelector } from "@/redux/reduxHook";
 import { useGetCart } from "@/hooks/cart";
 import { useSignout } from "@/hooks/auth";
 import { _siteConfig } from "@/config/site";

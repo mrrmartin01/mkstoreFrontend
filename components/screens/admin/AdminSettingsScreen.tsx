@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import {
   useGetSettingsQuery,
   useUpdateSettingsMutation,
-} from "@/api/services/store/storeApiSlice";
+} from "@/redux/services/store/storeApiSlice";
 import { useToast } from "@/hooks/use-toast";
 
 export default function AdminSettingsScreen() {

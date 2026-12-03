@@ -1,11 +1,11 @@
-import React from "react";
+﻿import React from "react";
 import { Toaster } from "@/components/ui/toaster";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono as MonoFont } from "next/font/google";
 
 import "../styles/globals.css";
 import { _siteConfig } from "@/config/site";
-import CustomProvider from "@/api/reduxProvider";
+import CustomProvider from "@/redux/reduxProvider";
 import { AuthInitializer } from "./providers";
 import { ThemeProvider } from "@/context/theme/theme-provider";
 

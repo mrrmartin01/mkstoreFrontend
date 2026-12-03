@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -24,7 +24,7 @@ import {
 import { Input } from "@/components/ui/input";
 import QtyStepper from "@/components/store/QtyStepper";
 import PosReceiptDialog from "@/components/store/PosReceiptDialog";
-import { useGetPosCatalogueQuery } from "@/api/services/store/storeApiSlice";
+import { useGetPosCatalogueQuery } from "@/redux/services/store/storeApiSlice";
 import { usePosMutations } from "@/hooks/pos";
 import { useToast } from "@/hooks/use-toast";
 import { colorToSwatch } from "@/lib/colorSwatch";

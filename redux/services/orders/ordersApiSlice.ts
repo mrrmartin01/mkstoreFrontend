@@ -1,5 +1,5 @@
 import type { ApiEnvelope, AuthTokens } from "@/types/user";
-import { setAuth } from "@/api/features/auth/authSlice";
+import { setAuth } from "@/redux/features/auth/authSlice";
 import type {
   CreateOrderInput,
   InitializePaymentResult,

@@ -1,18 +1,18 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "@/api/features/auth/authSlice";
-import { apiSlice } from "@/api/services/apiSlice";
+import authReducer from "@/redux/features/auth/authSlice";
+import { apiSlice } from "@/redux/services/apiSlice";
 
 // Ensure injectEndpoints modules are registered
-import "@/api/services/auth/authApiSlice";
-import "@/api/services/products/productsApiSlice";
-import "@/api/services/cart/cartApiSlice";
-import "@/api/services/categories/categoriesApiSlice";
-import "@/api/services/orders/ordersApiSlice";
-import "@/api/services/users/usersApiSlice";
-import "@/api/services/pos/posApiSlice";
-import "@/api/services/reports/reportsApiSlice";
-import "@/api/services/store/storeApiSlice";
-import "@/api/services/uploads/uploadsApiSlice";
+import "@/redux/services/auth/authApiSlice";
+import "@/redux/services/products/productsApiSlice";
+import "@/redux/services/cart/cartApiSlice";
+import "@/redux/services/categories/categoriesApiSlice";
+import "@/redux/services/orders/ordersApiSlice";
+import "@/redux/services/users/usersApiSlice";
+import "@/redux/services/pos/posApiSlice";
+import "@/redux/services/reports/reportsApiSlice";
+import "@/redux/services/store/storeApiSlice";
+import "@/redux/services/uploads/uploadsApiSlice";
 
 export const makeStore = () =>
   configureStore({

@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import RequireAuth from "@/components/auth/RequireAuth";
 import ProductCard from "@/components/store/ProductCard";
-import { useGetWishlistQuery } from "@/api/services/store/storeApiSlice";
+import { useGetWishlistQuery } from "@/redux/services/store/storeApiSlice";
 
 export default function WishlistPage() {
   return (

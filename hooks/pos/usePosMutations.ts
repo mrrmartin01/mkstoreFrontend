@@ -1,5 +1,5 @@
-import { useCreatePosSaleMutation } from "@/api/services/pos/posApiSlice";
-import type { CreatePosSaleInput } from "@/api/services/pos/posApiSlice";
+import { useCreatePosSaleMutation } from "@/redux/services/pos/posApiSlice";
+import type { CreatePosSaleInput } from "@/redux/services/pos/posApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import { getApiErrorMessage, isNetworkError } from "@/lib/networkError";
 import type { Order } from "@/types/order";

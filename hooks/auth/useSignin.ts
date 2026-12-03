@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
-import { useSigninMutation } from "@/api/services/auth/authApiSlice";
+import { useSigninMutation } from "@/redux/services/auth/authApiSlice";
 import { isStaffRole, staffHomePath } from "@/types/user";
 
 const useSignin = () => {

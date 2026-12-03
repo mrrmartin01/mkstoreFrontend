@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import QtyStepper from "@/components/store/QtyStepper";
 import ProductCard from "@/components/store/ProductCard";
 import { useGetProduct, useGetProducts } from "@/hooks/products";
 import { useCartMutations } from "@/hooks/cart";
-import { useAppSelector } from "@/api/reduxHook";
+import { useAppSelector } from "@/redux/reduxHook";
 import { formatPrice } from "@/lib/format";
 import { salePercent } from "@/lib/productPrice";
 import { colorToSwatch } from "@/lib/colorSwatch";
@@ -24,7 +24,7 @@ import {
   useGetWishlistQuery,
   useHideReviewMutation,
   useRemoveWishlistMutation,
-} from "@/api/services/store/storeApiSlice";
+} from "@/redux/services/store/storeApiSlice";
 import { canAdministerUsers } from "@/types/user";
 import { useToast } from "@/hooks/use-toast";
 

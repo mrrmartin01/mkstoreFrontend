@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import { ImagePlus, Link2, Loader2, X } from "lucide-react";
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import {
   useUploadImageFileMutation,
   useUploadImageUrlMutation,
-} from "@/api/services/uploads/uploadsApiSlice";
+} from "@/redux/services/uploads/uploadsApiSlice";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 

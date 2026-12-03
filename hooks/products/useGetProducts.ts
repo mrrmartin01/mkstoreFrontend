@@ -1,4 +1,4 @@
-import { useGetProductsQuery } from "@/api/services/products/productsApiSlice";
+import { useGetProductsQuery } from "@/redux/services/products/productsApiSlice";
 import type { ProductsQueryParams } from "@/types/product";
 
 const useGetProducts = (params?: ProductsQueryParams) => {

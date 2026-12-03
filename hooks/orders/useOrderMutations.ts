@@ -5,7 +5,7 @@ import {
   useRecordRefundMutation,
   useInitializePaymentMutation,
   useVerifyPaymentMutation,
-} from "@/api/services/orders/ordersApiSlice";
+} from "@/redux/services/orders/ordersApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import type { CreateOrderInput, OrderStatus } from "@/types/order";

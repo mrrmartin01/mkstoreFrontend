@@ -1,4 +1,4 @@
-import { useGetInventoryQuery } from "@/api/services/products/productsApiSlice";
+import { useGetInventoryQuery } from "@/redux/services/products/productsApiSlice";
 import type { ProductsQueryParams } from "@/types/product";
 
 const useGetInventory = (params?: ProductsQueryParams) => {

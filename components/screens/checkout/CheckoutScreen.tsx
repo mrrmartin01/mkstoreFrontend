@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { z } from "zod";
@@ -15,8 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useGetCart } from "@/hooks/cart";
 import { useOrderMutations } from "@/hooks/orders";
-import { useGetSettingsQuery } from "@/api/services/store/storeApiSlice";
-import { useAppSelector } from "@/api/reduxHook";
+import { useGetSettingsQuery } from "@/redux/services/store/storeApiSlice";
+import { useAppSelector } from "@/redux/reduxHook";
 import { formatPrice } from "@/lib/format";
 import Link from "next/link";
 

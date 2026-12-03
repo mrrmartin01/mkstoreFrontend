@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -8,8 +8,8 @@ import {
   useCreatePromoMutation,
   useGetPromosQuery,
   useRejectPromoMutation,
-} from "@/api/services/store/storeApiSlice";
-import { useAppSelector } from "@/api/reduxHook";
+} from "@/redux/services/store/storeApiSlice";
+import { useAppSelector } from "@/redux/reduxHook";
 import { canAdministerUsers } from "@/types/user";
 import type { PromoType } from "@/types/store";
 import { useToast } from "@/hooks/use-toast";

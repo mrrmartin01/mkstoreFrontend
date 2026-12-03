@@ -1,5 +1,5 @@
-import { useGetCartQuery } from "@/api/services/cart/cartApiSlice";
-import { useAppSelector } from "@/api/reduxHook";
+import { useGetCartQuery } from "@/redux/services/cart/cartApiSlice";
+import { useAppSelector } from "@/redux/reduxHook";
 
 const useGetCart = () => {
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);

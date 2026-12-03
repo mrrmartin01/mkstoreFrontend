@@ -3,7 +3,7 @@ import {
   useGetReportsOverviewQuery,
   useGetSalesReportQuery,
   useGetStockReportQuery,
-} from "@/api/services/reports/reportsApiSlice";
+} from "@/redux/services/reports/reportsApiSlice";
 import type { SalesPeriod } from "@/types/report";
 
 export const useGetReportsOverview = () => {

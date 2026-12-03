@@ -1,6 +1,6 @@
-import { logout } from "@/api/features/auth/authSlice";
-import { useAppDispatch } from "@/api/reduxHook";
-import { apiSlice } from "@/api/services/apiSlice";
+import { logout } from "@/redux/features/auth/authSlice";
+import { useAppDispatch } from "@/redux/reduxHook";
+import { apiSlice } from "@/redux/services/apiSlice";
 import { clearAuthUser } from "@/lib/authSession";
 import { useRouter } from "next/navigation";
 

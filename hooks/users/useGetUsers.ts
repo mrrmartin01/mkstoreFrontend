@@ -1,4 +1,4 @@
-import { useGetUsersQuery } from "@/api/services/users/usersApiSlice";
+import { useGetUsersQuery } from "@/redux/services/users/usersApiSlice";
 import type { UsersQueryParams } from "@/types/user";
 
 const useGetUsers = (params?: UsersQueryParams) => {

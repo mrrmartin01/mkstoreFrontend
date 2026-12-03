@@ -1,4 +1,4 @@
-import { useGetCategoriesQuery } from "@/api/services/categories/categoriesApiSlice";
+import { useGetCategoriesQuery } from "@/redux/services/categories/categoriesApiSlice";
 
 const useGetCategories = () => {
   const { data, isLoading, isError } = useGetCategoriesQuery();

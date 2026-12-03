@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAppSelector } from "@/api/reduxHook";
+import { useAppSelector } from "@/redux/reduxHook";
 import type { UserRole } from "@/types/user";
 
 type RequireAuthProps = {

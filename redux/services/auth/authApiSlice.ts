@@ -1,6 +1,6 @@
 import type { ApiEnvelope, AuthTokens, User } from "@/types/user";
 import { apiSlice } from "../apiSlice";
-import { setAuth } from "@/api/features/auth/authSlice";
+import { setAuth } from "@/redux/features/auth/authSlice";
 import { saveAuthUser } from "@/lib/authSession";
 
 export const authApiSlice = apiSlice.injectEndpoints({

@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import QtyStepper from "@/components/store/QtyStepper";
 import { useGetCart, useCartMutations } from "@/hooks/cart";
-import { useGetSettingsQuery } from "@/api/services/store/storeApiSlice";
+import { useGetSettingsQuery } from "@/redux/services/store/storeApiSlice";
 import { formatPrice } from "@/lib/format";
 
 export default function CartScreen() {

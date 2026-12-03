@@ -2,7 +2,7 @@ import {
   useCreateCategoryMutation,
   useUpdateCategoryMutation,
   useDeleteCategoryMutation,
-} from "@/api/services/categories/categoriesApiSlice";
+} from "@/redux/services/categories/categoriesApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import type {

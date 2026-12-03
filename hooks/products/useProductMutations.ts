@@ -3,7 +3,7 @@ import {
   useUpdateProductMutation,
   useDeleteProductMutation,
   useAdjustStockMutation,
-} from "@/api/services/products/productsApiSlice";
+} from "@/redux/services/products/productsApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import type {

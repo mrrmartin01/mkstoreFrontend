@@ -1,5 +1,5 @@
-import { useGetOrderQuery } from "@/api/services/orders/ordersApiSlice";
-import { useAppSelector } from "@/api/reduxHook";
+import { useGetOrderQuery } from "@/redux/services/orders/ordersApiSlice";
+import { useAppSelector } from "@/redux/reduxHook";
 
 const useGetOrder = (id: string) => {
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);

@@ -1,4 +1,4 @@
-import { useGetProductQuery } from "@/api/services/products/productsApiSlice";
+import { useGetProductQuery } from "@/redux/services/products/productsApiSlice";
 
 const useGetProduct = (id: string, skip = false) => {
   const { data: product, isLoading, isError, refetch } = useGetProductQuery(id, {

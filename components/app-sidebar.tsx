@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { ExternalLink, LifeBuoy, ShoppingBag } from "lucide-react";
@@ -14,7 +14,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { useAppSelector } from "@/api/reduxHook";
+import { useAppSelector } from "@/redux/reduxHook";
 import { _siteConfig } from "@/config/site";
 import { staffNavForRole } from "@/config/staffNav";
 

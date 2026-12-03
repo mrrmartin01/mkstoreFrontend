@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useSignupMutation } from "@/api/services/auth/authApiSlice";
+import { useSignupMutation } from "@/redux/services/auth/authApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 

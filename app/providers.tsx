@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
-import { useAppDispatch } from "@/api/reduxHook";
-import { setAuth, finishInitialLoad, logout } from "@/api/features/auth/authSlice";
-import { useGetUserQuery } from "@/api/services/auth/authApiSlice";
+import { useAppDispatch } from "@/redux/reduxHook";
+import { setAuth, finishInitialLoad, logout } from "@/redux/features/auth/authSlice";
+import { useGetUserQuery } from "@/redux/services/auth/authApiSlice";
 import {
   clearAuthUser,
   isNetworkAuthError,

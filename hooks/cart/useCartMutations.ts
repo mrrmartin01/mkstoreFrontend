@@ -3,7 +3,7 @@ import {
   useUpdateCartItemMutation,
   useRemoveCartItemMutation,
   useClearCartMutation,
-} from "@/api/services/cart/cartApiSlice";
+} from "@/redux/services/cart/cartApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 

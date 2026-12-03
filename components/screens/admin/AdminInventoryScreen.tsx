@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useGetInventory, useProductMutations } from "@/hooks/products";
-import { useAppSelector } from "@/api/reduxHook";
+import { useAppSelector } from "@/redux/reduxHook";
 import { canManageCatalogue } from "@/types/user";
 import { formatPrice } from "@/lib/format";
 

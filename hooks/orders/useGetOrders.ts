@@ -1,5 +1,5 @@
-import { useGetOrdersQuery } from "@/api/services/orders/ordersApiSlice";
-import { useAppSelector } from "@/api/reduxHook";
+import { useGetOrdersQuery } from "@/redux/services/orders/ordersApiSlice";
+import { useAppSelector } from "@/redux/reduxHook";
 import type { OrdersQueryParams } from "@/types/order";
 
 const useGetOrders = (params?: OrdersQueryParams) => {

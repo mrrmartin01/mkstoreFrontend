@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { useAppSelector } from "@/api/reduxHook";
-import { useGetWishlistQuery } from "@/api/services/store/storeApiSlice";
+import { useAppSelector } from "@/redux/reduxHook";
+import { useGetWishlistQuery } from "@/redux/services/store/storeApiSlice";
 import { useGetCart } from "@/hooks/cart";
 import { useGetOrders } from "@/hooks/orders";
 import { formatPrice } from "@/lib/format";

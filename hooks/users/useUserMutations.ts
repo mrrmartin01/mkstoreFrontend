@@ -2,7 +2,7 @@ import {
   useCreateUserMutation,
   useDeactivateUserMutation,
   useUpdateUserMutation,
-} from "@/api/services/users/usersApiSlice";
+} from "@/redux/services/users/usersApiSlice";
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import type { CreateStaffUserInput, UpdateUserInput } from "@/types/user";

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm } from "react-hook-form";
@@ -157,7 +158,14 @@ export default function AdminProductsScreen() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Products</h1>
           <p className="mt-1 text-muted-foreground">
-            Manage catalogue items, variants, and stock.
+            Manage catalogue items and stock. Add colours and sizes on{" "}
+            <Link
+              href="/admin/variants"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Variants
+            </Link>
+            .
           </p>
         </div>
         <Button onClick={openCreate} className="rounded-full">
@@ -316,12 +324,21 @@ export default function AdminProductsScreen() {
                         className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                         {...field}
                       >
-                        <option value="">Select category</option>
-                        {categories.map((category) => (
-                          <option key={category.id} value={category.id}>
-                            {category.name}
-                          </option>
-                        ))}
+                        <option value="" disabled>
+                          Select category
+                        </option>
+                        {categories
+                          .filter(
+                            (category) =>
+                              !["uncategorised", "uncategorized"].includes(
+                                category.name.trim().toLowerCase(),
+                              ),
+                          )
+                          .map((category) => (
+                            <option key={category.id} value={category.id}>
+                              {category.name}
+                            </option>
+                          ))}
                       </select>
                     </FormControl>
                     <FormMessage />

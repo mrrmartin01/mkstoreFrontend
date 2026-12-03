@@ -1,5 +1,12 @@
-const CACHE = "mk-pos-shell-v2";
-const PRECACHE = ["/admin/pos", "/manifest.webmanifest"];
+const CACHE = "mk-pos-shell-v3";
+const PRECACHE = [
+  "/admin/pos",
+  "/manifest.webmanifest",
+  "/android-chrome-192x192.png",
+  "/android-chrome-512x512.png",
+  "/apple-touch-icon.png",
+  "/favicon.ico",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

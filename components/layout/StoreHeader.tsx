@@ -21,6 +21,7 @@ import { useSignout } from "@/hooks/auth";
 import { _siteConfig } from "@/config/site";
 import { primaryNavLinks } from "@/config/storeNav";
 import MobileNav from "./MobileNav";
+import NotificationBell from "@/components/store/NotificationBell";
 import { isStaffRole, staffHomePath } from "@/types/user";
 
 function PrimaryNav() {
@@ -153,6 +154,12 @@ export default function StoreHeader() {
               )}
             </Link>
           </Button>
+
+          {authed ? (
+            <div className="text-white [&_button]:text-white [&_button]:hover:bg-white/10 [&_button]:hover:text-white">
+              <NotificationBell />
+            </div>
+          ) : null}
 
           <div className="text-white [&_button]:text-white [&_button]:hover:bg-white/10 [&_button]:hover:text-white">
             <ThemeToggle />

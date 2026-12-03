@@ -13,6 +13,8 @@ import "@/redux/services/pos/posApiSlice";
 import "@/redux/services/reports/reportsApiSlice";
 import "@/redux/services/store/storeApiSlice";
 import "@/redux/services/uploads/uploadsApiSlice";
+import "@/redux/services/notifications/notificationsApiSlice";
+import "@/redux/services/returns/returnsApiSlice";
 
 export const makeStore = () =>
   configureStore({

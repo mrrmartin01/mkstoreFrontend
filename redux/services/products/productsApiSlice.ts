@@ -1,5 +1,6 @@
 import type { ApiEnvelope } from "@/types/user";
 import type {
+  AddProductVariantsInput,
   AdjustStockInput,
   CreateProductInput,
   PaginatedInventory,
@@ -95,6 +96,21 @@ export const productsApiSlice = apiSlice.injectEndpoints({
       ],
     }),
 
+    addProductVariants: builder.mutation<Product, AddProductVariantsInput>({
+      query: ({ productId, variants }) => ({
+        url: `/products/${productId}/variants`,
+        method: "POST",
+        body: { variants },
+      }),
+      transformResponse: (response: ApiEnvelope<Product>) => response.data,
+      invalidatesTags: (result) => [
+        { type: "Products", id: "LIST" },
+        { type: "Products", id: "FACETS" },
+        { type: "Inventory", id: "LIST" },
+        ...(result ? [{ type: "Products" as const, id: result.id }] : []),
+      ],
+    }),
+
     adjustStock: builder.mutation<Product, AdjustStockInput>({
       query: ({ variantId, ...body }) => ({
         url: `/products/variants/${variantId}/stock`,
@@ -130,6 +146,7 @@ export const {
   useGetInventoryQuery,
   useGetProductQuery,
   useCreateProductMutation,
+  useAddProductVariantsMutation,
   useUpdateProductMutation,
   useAdjustStockMutation,
   useDeleteProductMutation,

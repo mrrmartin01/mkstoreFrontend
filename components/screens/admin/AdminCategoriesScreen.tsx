@@ -26,7 +26,14 @@ import { useGetCategories, useCategoryMutations } from "@/hooks/categories";
 import type { ProductCategory } from "@/types/category";
 
 const categorySchema = z.object({
-  name: z.string().min(1, "Name is required").max(80),
+  name: z
+    .string()
+    .min(1, "Name is required")
+    .max(80)
+    .refine(
+      (value) => !["uncategorised", "uncategorized"].includes(value.trim().toLowerCase()),
+      "Uncategorised is not allowed. Use a real category name.",
+    ),
   description: z.string().max(400).optional(),
   isActive: z.boolean().optional(),
 });

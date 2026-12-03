@@ -1,3 +1,4 @@
+import type { ApiEnvelope } from "@/types/user";
 import { apiSlice } from "@/redux/services/apiSlice";
 import type {
   CreateCustomerReturnInput,
@@ -10,6 +11,8 @@ export const returnsApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getReturns: builder.query<GoodsReturn[], void>({
       query: () => "/returns",
+      transformResponse: (response: ApiEnvelope<GoodsReturn[]>) =>
+        response.data,
       providesTags: ["Returns"],
     }),
     createCustomerReturn: builder.mutation<GoodsReturn, CreateCustomerReturnInput>({
@@ -18,6 +21,7 @@ export const returnsApiSlice = apiSlice.injectEndpoints({
         method: "POST",
         body,
       }),
+      transformResponse: (response: ApiEnvelope<GoodsReturn>) => response.data,
       invalidatesTags: ["Returns", "Notifications"],
     }),
     createStoreReturn: builder.mutation<GoodsReturn, CreateStoreReturnInput>({
@@ -26,6 +30,7 @@ export const returnsApiSlice = apiSlice.injectEndpoints({
         method: "POST",
         body,
       }),
+      transformResponse: (response: ApiEnvelope<GoodsReturn>) => response.data,
       invalidatesTags: ["Returns", "Inventory"],
     }),
     reviewReturn: builder.mutation<
@@ -37,6 +42,7 @@ export const returnsApiSlice = apiSlice.injectEndpoints({
         method: "POST",
         body,
       }),
+      transformResponse: (response: ApiEnvelope<GoodsReturn>) => response.data,
       invalidatesTags: ["Returns", "Notifications", "Orders"],
     }),
   }),

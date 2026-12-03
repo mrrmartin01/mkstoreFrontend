@@ -1,5 +1,6 @@
 import {
   useCreateProductMutation,
+  useAddProductVariantsMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,
   useAdjustStockMutation,
@@ -7,6 +8,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import type {
+  AddProductVariantsInput,
   AdjustStockInput,
   CreateProductInput,
   UpdateProductInput,
@@ -29,6 +31,7 @@ const getErrorMessage = (err: unknown, fallback: string) => {
 const useProductMutations = () => {
   const { toast } = useToast();
   const [createProduct, createState] = useCreateProductMutation();
+  const [addProductVariants, addVariantsState] = useAddProductVariantsMutation();
   const [updateProduct, updateState] = useUpdateProductMutation();
   const [deleteProduct, deleteState] = useDeleteProductMutation();
   const [adjustStock, adjustState] = useAdjustStockMutation();
@@ -45,6 +48,29 @@ const useProductMutations = () => {
     } catch (err) {
       toast({
         title: "Could not create product",
+        description: getErrorMessage(err, "Please try again."),
+        variant: "error",
+      });
+      return null;
+    }
+  };
+
+  const handleAddVariants = async (
+    productId: string,
+    variants: AddProductVariantsInput["variants"],
+  ) => {
+    try {
+      const product = await addProductVariants({ productId, variants }).unwrap();
+      const count = variants.length;
+      toast({
+        title: count === 1 ? "Variant added" : "Variants added",
+        description: `${count} ${count === 1 ? "variant was" : "variants were"} added to ${product.name}.`,
+        variant: "success",
+      });
+      return product;
+    } catch (err) {
+      toast({
+        title: "Could not add variants",
         description: getErrorMessage(err, "Please try again."),
         variant: "error",
       });
@@ -111,10 +137,12 @@ const useProductMutations = () => {
 
   return {
     handleCreate,
+    handleAddVariants,
     handleUpdate,
     handleDelete,
     handleAdjustStock,
     isCreating: createState.isLoading,
+    isAddingVariants: addVariantsState.isLoading,
     isUpdating: updateState.isLoading,
     isDeleting: deleteState.isLoading,
     isAdjusting: adjustState.isLoading,

@@ -1,10 +1,12 @@
 ﻿"use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useAppSelector } from "@/redux/reduxHook";
 import { useGetOrder, useOrderMutations } from "@/hooks/orders";
+import { useCreateCustomerReturnMutation } from "@/redux/services/returns/returnsApiSlice";
+import { useToast } from "@/hooks/use-toast";
 import { formatDate, formatPrice } from "@/lib/format";
 import {
   statusLabel,
@@ -23,6 +25,9 @@ import { cn } from "@/lib/utils";
 export default function OrderDetailScreen({ id }: { id: string }) {
   const { order, isLoading, isError, refetch } = useGetOrder(id);
   const user = useAppSelector((s) => s.auth.user);
+  const { toast } = useToast();
+  const [returningItemId, setReturningItemId] = useState<string | null>(null);
+  const [createReturn, returnState] = useCreateCustomerReturnMutation();
   const {
     handleUpdateStatus,
     handleCancel,
@@ -99,11 +104,37 @@ export default function OrderDetailScreen({ id }: { id: string }) {
     isRecordingRefund ||
     isStartingPayment ||
     isVerifyingPayment;
-  const hasBreakdown =
-    order.deliveryFee > 0 ||
-    order.taxAmount > 0 ||
-    (order.vatAmount ?? 0) > 0 ||
-    order.discountAmount > 0;
+  const canRequestReturn =
+    !staff &&
+    order.paymentStatus === "PAID" &&
+    order.status !== "CANCELLED" &&
+    order.channel !== "POS";
+
+  const requestDamagedReturn = async (orderItemId: string, quantity: number) => {
+    setReturningItemId(orderItemId);
+    try {
+      await createReturn({
+        orderId: order.id,
+        orderItemId,
+        quantity,
+        reason: "DAMAGED",
+        notes: "Customer reported damaged goods",
+      }).unwrap();
+      toast({
+        title: "Return requested",
+        description: "We'll notify you when staff reviews it.",
+        variant: "success",
+      });
+    } catch {
+      toast({
+        title: "Could not request return",
+        description: "You may have already returned this quantity.",
+        variant: "error",
+      });
+    } finally {
+      setReturningItemId(null);
+    }
+  };
 
   return (
     <div>
@@ -185,9 +216,30 @@ export default function OrderDetailScreen({ id }: { id: string }) {
                         {formatPrice(item.unitPrice)} × {item.quantity}
                       </p>
                     </div>
-                    <p className="self-center text-[17px] font-medium tabular-nums">
-                      {formatPrice(item.lineTotal)}
-                    </p>
+                    <div className="flex flex-col items-end justify-center gap-2">
+                      <p className="text-[17px] font-medium tabular-nums">
+                        {formatPrice(item.lineTotal)}
+                      </p>
+                      {canRequestReturn ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="rounded-full"
+                          disabled={
+                            returnState.isLoading &&
+                            returningItemId === item.id
+                          }
+                          onClick={() =>
+                            void requestDamagedReturn(item.id, item.quantity)
+                          }
+                        >
+                          {returningItemId === item.id
+                            ? "Requesting…"
+                            : "Return damaged"}
+                        </Button>
+                      ) : null}
+                    </div>
                   </li>
                 );
               })}
@@ -197,51 +249,43 @@ export default function OrderDetailScreen({ id }: { id: string }) {
 
         <aside className="space-y-12 md:pt-1">
           <section>
-            <h2 className="text-[21px] font-semibold tracking-tight">Total</h2>
+            <h2 className="text-[21px] font-semibold tracking-tight">
+              Receipt
+            </h2>
             <dl className="mt-5 space-y-3 text-[15px]">
-              {hasBreakdown && (
-                <>
-                  <div className="flex justify-between text-[#6e6e73]">
-                    <dt>Subtotal</dt>
-                    <dd className="tabular-nums">{formatPrice(order.subtotal)}</dd>
-                  </div>
-                  {order.discountAmount > 0 && (
-                    <div className="flex justify-between text-[#6e6e73]">
-                      <dt>
-                        Discount
-                        {order.promoCode ? ` (${order.promoCode})` : ""}
-                      </dt>
-                      <dd className="tabular-nums">
-                        −{formatPrice(order.discountAmount)}
-                      </dd>
-                    </div>
-                  )}
-                  {order.deliveryFee > 0 && (
-                    <div className="flex justify-between text-[#6e6e73]">
-                      <dt>Delivery</dt>
-                      <dd className="tabular-nums">
-                        {formatPrice(order.deliveryFee)}
-                      </dd>
-                    </div>
-                  )}
-                  {order.taxAmount > 0 && (
-                    <div className="flex justify-between text-[#6e6e73]">
-                      <dt>Tax</dt>
-                      <dd className="tabular-nums">{formatPrice(order.taxAmount)}</dd>
-                    </div>
-                  )}
-                  {(order.vatAmount ?? 0) > 0 && (
-                    <div className="flex justify-between text-[#6e6e73]">
-                      <dt>VAT</dt>
-                      <dd className="tabular-nums">
-                        {formatPrice(order.vatAmount)}
-                      </dd>
-                    </div>
-                  )}
-                </>
+              <div className="flex justify-between text-[#6e6e73]">
+                <dt>Subtotal</dt>
+                <dd className="tabular-nums">{formatPrice(order.subtotal)}</dd>
+              </div>
+              {order.discountAmount > 0 && (
+                <div className="flex justify-between text-[#6e6e73]">
+                  <dt>
+                    Discount
+                    {order.promoCode ? ` (${order.promoCode})` : ""}
+                  </dt>
+                  <dd className="tabular-nums">
+                    −{formatPrice(order.discountAmount)}
+                  </dd>
+                </div>
               )}
+              <div className="flex justify-between text-[#6e6e73]">
+                <dt>Delivery</dt>
+                <dd className="tabular-nums">
+                  {formatPrice(order.deliveryFee)}
+                </dd>
+              </div>
+              <div className="flex justify-between text-[#6e6e73]">
+                <dt>Tax</dt>
+                <dd className="tabular-nums">{formatPrice(order.taxAmount)}</dd>
+              </div>
+              <div className="flex justify-between text-[#6e6e73]">
+                <dt>VAT</dt>
+                <dd className="tabular-nums">
+                  {formatPrice(order.vatAmount ?? 0)}
+                </dd>
+              </div>
               <div className="flex justify-between text-[21px] font-semibold">
-                <dt>{hasBreakdown ? "Total" : "Amount"}</dt>
+                <dt>Total</dt>
                 <dd className="tabular-nums">{formatPrice(order.totalAmount)}</dd>
               </div>
             </dl>

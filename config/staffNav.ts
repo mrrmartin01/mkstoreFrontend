@@ -5,6 +5,8 @@ import {
   Layers,
   LineChart,
   Package,
+  RotateCcw,
+  SwatchBook,
   Settings,
   Store,
   Tag,
@@ -54,6 +56,12 @@ export const staffNavGroups: StaffNavGroup[] = [
         icon: ClipboardList,
         visible: canManageOrders,
       },
+      {
+        title: "Returns",
+        href: "/admin/returns",
+        icon: RotateCcw,
+        visible: canManageOrders,
+      },
     ],
   },
   {
@@ -63,6 +71,12 @@ export const staffNavGroups: StaffNavGroup[] = [
         title: "Products",
         href: "/admin/products",
         icon: Package,
+        visible: canManageCatalogue,
+      },
+      {
+        title: "Variants",
+        href: "/admin/variants",
+        icon: SwatchBook,
         visible: canManageCatalogue,
       },
       {

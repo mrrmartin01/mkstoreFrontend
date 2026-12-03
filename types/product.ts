@@ -63,6 +63,11 @@ export type CreateProductInput = {
 
 export type UpdateProductInput = Partial<CreateProductInput>;
 
+export type AddProductVariantsInput = {
+  productId: string;
+  variants: ProductVariantInput[];
+};
+
 export type PaginationMeta = {
   total: number;
   page: number;

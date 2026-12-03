@@ -1,9 +1,10 @@
 import { useGetCategoriesQuery } from "@/redux/services/categories/categoriesApiSlice";
+import { withoutPlaceholderCategories } from "@/lib/categories";
 
 const useGetCategories = () => {
   const { data, isLoading, isError } = useGetCategoriesQuery();
   return {
-    categories: data ?? [],
+    categories: withoutPlaceholderCategories(data ?? []),
     isLoading,
     isError,
   };

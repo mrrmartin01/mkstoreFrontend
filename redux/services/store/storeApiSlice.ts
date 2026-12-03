@@ -18,7 +18,7 @@ export const storeApiSlice = apiSlice.injectEndpoints({
     }),
     updateSettings: builder.mutation<
       StoreSettings,
-      { deliveryFee: number; taxPercent: number }
+      { deliveryFee: number; taxPercent: number; vatPercent: number }
     >({
       query: (body) => ({ url: "/settings", method: "PATCH", body }),
       transformResponse: (response: ApiEnvelope<StoreSettings>) => response.data,

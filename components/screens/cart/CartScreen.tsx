@@ -24,6 +24,7 @@ export default function CartScreen() {
   const items = cart?.items ?? [];
   const deliveryFee = settings?.deliveryFee ?? 0;
   const taxPercent = settings?.taxPercent ?? 0;
+  const vatPercent = settings?.vatPercent ?? 0;
 
   return (
     <div>
@@ -141,9 +142,10 @@ export default function CartScreen() {
               </p>
               <p className="max-w-sm text-right text-[13px] text-[#6e6e73]">
                 Delivery {formatPrice(deliveryFee)}
-                {taxPercent > 0 ? ` and ${taxPercent}% tax` : ""}{" "}
-                {taxPercent > 0 ? "are" : "is"} added on the server at checkout.
-                You pay with Paystack next.
+                {taxPercent > 0 ? `, ${taxPercent}% tax` : ""}
+                {vatPercent > 0 ? `, and ${vatPercent}% VAT` : ""}{" "}
+                {taxPercent > 0 || vatPercent > 0 ? "are" : "is"} added on the
+                server at checkout. You pay with Paystack next.
               </p>
               <Link
                 href="/checkout"

@@ -102,6 +102,7 @@ export default function OrderDetailScreen({ id }: { id: string }) {
   const hasBreakdown =
     order.deliveryFee > 0 ||
     order.taxAmount > 0 ||
+    (order.vatAmount ?? 0) > 0 ||
     order.discountAmount > 0;
 
   return (
@@ -227,6 +228,14 @@ export default function OrderDetailScreen({ id }: { id: string }) {
                     <div className="flex justify-between text-[#6e6e73]">
                       <dt>Tax</dt>
                       <dd className="tabular-nums">{formatPrice(order.taxAmount)}</dd>
+                    </div>
+                  )}
+                  {(order.vatAmount ?? 0) > 0 && (
+                    <div className="flex justify-between text-[#6e6e73]">
+                      <dt>VAT</dt>
+                      <dd className="tabular-nums">
+                        {formatPrice(order.vatAmount)}
+                      </dd>
                     </div>
                   )}
                 </>

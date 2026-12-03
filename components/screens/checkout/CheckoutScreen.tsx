@@ -87,8 +87,12 @@ export default function CheckoutScreen() {
   const subtotal = cart.subtotal;
   const deliveryFee = settings?.deliveryFee ?? 0;
   const taxPercent = settings?.taxPercent ?? 0;
+  const vatPercent = settings?.vatPercent ?? 0;
   const taxAmount = Number(((subtotal * taxPercent) / 100).toFixed(2));
-  const estimated = Number((subtotal + deliveryFee + taxAmount).toFixed(2));
+  const vatAmount = Number(((subtotal * vatPercent) / 100).toFixed(2));
+  const estimated = Number(
+    (subtotal + deliveryFee + taxAmount + vatAmount).toFixed(2),
+  );
 
   return (
     <div>
@@ -297,6 +301,10 @@ export default function CheckoutScreen() {
             <div className="flex justify-between">
               <span>Tax ({taxPercent}%)</span>
               <span className="tabular-nums">{formatPrice(taxAmount)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>VAT ({vatPercent}%)</span>
+              <span className="tabular-nums">{formatPrice(vatAmount)}</span>
             </div>
           </div>
           <div className="mt-4 flex justify-between text-[17px] font-semibold">

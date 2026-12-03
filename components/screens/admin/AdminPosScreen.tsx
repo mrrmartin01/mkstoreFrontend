@@ -24,13 +24,17 @@ import {
 import { Input } from "@/components/ui/input";
 import QtyStepper from "@/components/store/QtyStepper";
 import PosReceiptDialog from "@/components/store/PosReceiptDialog";
-import { useGetPosCatalogueQuery } from "@/redux/services/store/storeApiSlice";
+import {
+  useGetPosCatalogueQuery,
+  useGetSettingsQuery,
+} from "@/redux/services/store/storeApiSlice";
 import { usePosMutations } from "@/hooks/pos";
 import { useToast } from "@/hooks/use-toast";
 import { colorToSwatch } from "@/lib/colorSwatch";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/format";
 import {
+  computeTicketTotals,
   receiptFromOrder,
   receiptFromTicket,
   type PosReceiptData,
@@ -75,12 +79,20 @@ function priceRangeLabel(variants: PosCatalogueItem[]) {
     : `${formatPrice(min)} – ${formatPrice(max)}`;
 }
 
-function snapshotFromTicket(lines: TicketLine[]) {
+function snapshotFromTicket(
+  lines: TicketLine[],
+  rates: { taxPercent: number; vatPercent: number },
+) {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const amount = lines.reduce(
+  const subtotal = lines.reduce(
     (sum, line) => sum + line.variant.price * line.quantity,
     0,
   );
+  const totals = computeTicketTotals({
+    subtotal,
+    taxPercent: rates.taxPercent,
+    vatPercent: rates.vatPercent,
+  });
   const names = [
     ...new Set(lines.map((line) => line.variant.name).filter(Boolean)),
   ];
@@ -90,7 +102,7 @@ function snapshotFromTicket(lines: TicketLine[]) {
       : names.length === 1
         ? names[0]
         : `${names[0]} +${names.length - 1}`;
-  return { total: amount, itemCount: count, summary };
+  return { total: totals.total, itemCount: count, summary };
 }
 
 function formatQueueTime(iso: string) {
@@ -128,7 +140,10 @@ export default function AdminPosScreen() {
   } = useGetPosCatalogueQuery(undefined, {
     refetchOnReconnect: true,
   });
+  const { data: settings } = useGetSettingsQuery();
   const { handleCreateSale, isCreatingSale } = usePosMutations();
+  const taxPercent = settings?.taxPercent ?? 0;
+  const vatPercent = settings?.vatPercent ?? 0;
 
   const apiOffline =
     isError || (!liveCatalogue && !isLoading && cached.length > 0);
@@ -285,14 +300,18 @@ export default function AdminPosScreen() {
     () => ticket.reduce((sum, line) => sum + line.quantity, 0),
     [ticket],
   );
-  const total = useMemo(
-    () =>
-      ticket.reduce(
-        (sum, line) => sum + line.variant.price * line.quantity,
-        0,
-      ),
-    [ticket],
-  );
+  const ticketTotals = useMemo(() => {
+    const subtotal = ticket.reduce(
+      (sum, line) => sum + line.variant.price * line.quantity,
+      0,
+    );
+    return computeTicketTotals({
+      subtotal,
+      taxPercent,
+      vatPercent,
+    });
+  }, [ticket, taxPercent, vatPercent]);
+  const total = ticketTotals.total;
 
   const addVariant = (variant: PosCatalogueItem) => {
     if (variant.stock <= 0) return;
@@ -358,11 +377,13 @@ export default function AdminPosScreen() {
       customerName: payload.customerName,
       paymentMethod: payload.paymentMethod,
       lines,
+      taxPercent,
+      vatPercent,
       queued: true,
     });
     await queueSale({
       ...payload,
-      ...snapshotFromTicket(lines),
+      ...snapshotFromTicket(lines, { taxPercent, vatPercent }),
       status: "pending",
       createdAt: new Date().toISOString(),
     });
@@ -609,6 +630,23 @@ export default function AdminPosScreen() {
                   {itemCount} {itemCount === 1 ? "item" : "items"}
                 </p>
               </div>
+              {(ticketTotals.taxAmount > 0 || ticketTotals.vatAmount > 0) && (
+                <div className="mt-2 space-y-0.5 text-[12px] text-[#6e6e73]">
+                  <p>Subtotal {formatPrice(ticketTotals.subtotal)}</p>
+                  {ticketTotals.taxAmount > 0 ? (
+                    <p>
+                      Tax ({ticketTotals.taxPercent}%){" "}
+                      {formatPrice(ticketTotals.taxAmount)}
+                    </p>
+                  ) : null}
+                  {ticketTotals.vatAmount > 0 ? (
+                    <p>
+                      VAT ({ticketTotals.vatPercent}%){" "}
+                      {formatPrice(ticketTotals.vatAmount)}
+                    </p>
+                  ) : null}
+                </div>
+              )}
             </div>
 
             {openQueue.length > 0 ? (

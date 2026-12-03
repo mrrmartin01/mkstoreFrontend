@@ -72,9 +72,53 @@ export default function PosReceiptDialog({
                 ))}
               </ul>
 
-              <div className="flex items-center justify-between text-[17px] font-semibold">
-                <span>Total</span>
-                <span className="tabular-nums">{formatPrice(receipt.total)}</span>
+              <div className="space-y-2 text-[14px]">
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span className="tabular-nums">
+                    {formatPrice(receipt.subtotal)}
+                  </span>
+                </div>
+                {receipt.discountAmount > 0 ? (
+                  <div className="flex justify-between text-[#6e6e73]">
+                    <span>Discount</span>
+                    <span className="tabular-nums">
+                      −{formatPrice(receipt.discountAmount)}
+                    </span>
+                  </div>
+                ) : null}
+                {receipt.taxAmount > 0 ? (
+                  <div className="flex justify-between text-[#6e6e73]">
+                    <span>
+                      Tax
+                      {receipt.taxPercent > 0
+                        ? ` (${receipt.taxPercent}%)`
+                        : ""}
+                    </span>
+                    <span className="tabular-nums">
+                      {formatPrice(receipt.taxAmount)}
+                    </span>
+                  </div>
+                ) : null}
+                {receipt.vatAmount > 0 ? (
+                  <div className="flex justify-between text-[#6e6e73]">
+                    <span>
+                      VAT
+                      {receipt.vatPercent > 0
+                        ? ` (${receipt.vatPercent}%)`
+                        : ""}
+                    </span>
+                    <span className="tabular-nums">
+                      {formatPrice(receipt.vatAmount)}
+                    </span>
+                  </div>
+                ) : null}
+                <div className="flex items-center justify-between text-[17px] font-semibold">
+                  <span>Total</span>
+                  <span className="tabular-nums">
+                    {formatPrice(receipt.total)}
+                  </span>
+                </div>
               </div>
 
               {receipt.note ? (

@@ -2,6 +2,7 @@ export type StoreSettings = {
   id: string;
   deliveryFee: number;
   taxPercent: number;
+  vatPercent: number;
   updatedAt: string;
 };
 

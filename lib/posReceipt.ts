@@ -19,6 +19,11 @@ export type PosReceiptData = {
   paymentMethod: "CASH" | "CARD";
   createdAt: string;
   subtotal: number;
+  taxAmount: number;
+  taxPercent: number;
+  vatAmount: number;
+  vatPercent: number;
+  discountAmount: number;
   total: number;
   lines: PosReceiptLine[];
   note?: string;
@@ -32,6 +37,37 @@ function optionDetail(
   return parts.length ? parts.join(" · ") : null;
 }
 
+function money(value: number) {
+  return Number(value.toFixed(2));
+}
+
+export function computeTicketTotals(input: {
+  subtotal: number;
+  taxPercent?: number;
+  vatPercent?: number;
+  discountAmount?: number;
+}) {
+  const subtotal = money(input.subtotal);
+  const discountAmount = money(
+    Math.min(input.discountAmount ?? 0, subtotal),
+  );
+  const taxable = Math.max(0, subtotal - discountAmount);
+  const taxPercent = input.taxPercent ?? 0;
+  const vatPercent = input.vatPercent ?? 0;
+  const taxAmount = money((taxable * taxPercent) / 100);
+  const vatAmount = money((taxable * vatPercent) / 100);
+  const total = money(taxable + taxAmount + vatAmount);
+  return {
+    subtotal,
+    discountAmount,
+    taxPercent,
+    vatPercent,
+    taxAmount,
+    vatAmount,
+    total,
+  };
+}
+
 export function receiptFromOrder(
   order: Order,
   paymentMethod: "CASH" | "CARD",
@@ -43,6 +79,11 @@ export function receiptFromOrder(
     paymentMethod,
     createdAt: order.createdAt,
     subtotal: order.subtotal,
+    taxAmount: order.taxAmount,
+    taxPercent: 0,
+    vatAmount: order.vatAmount ?? 0,
+    vatPercent: 0,
+    discountAmount: order.discountAmount,
     total: order.totalAmount,
     lines: order.items.map((item) => ({
       id: item.id,
@@ -60,6 +101,8 @@ export function receiptFromTicket(input: {
   customerName?: string;
   paymentMethod: "CASH" | "CARD";
   lines: Array<{ variant: PosCatalogueItem; quantity: number }>;
+  taxPercent?: number;
+  vatPercent?: number;
   queued?: boolean;
 }): PosReceiptData {
   const lines = input.lines.map((line) => ({
@@ -70,15 +113,25 @@ export function receiptFromTicket(input: {
     unitPrice: line.variant.price,
     lineTotal: line.variant.price * line.quantity,
   }));
-  const total = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+  const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+  const totals = computeTicketTotals({
+    subtotal,
+    taxPercent: input.taxPercent,
+    vatPercent: input.vatPercent,
+  });
   return {
     id: input.clientSaleId,
     statusLabel: input.queued ? "Queued" : "Paid",
     customerName: input.customerName?.trim() || "Walk-in",
     paymentMethod: input.paymentMethod,
     createdAt: new Date().toISOString(),
-    subtotal: total,
-    total,
+    subtotal: totals.subtotal,
+    taxAmount: totals.taxAmount,
+    taxPercent: totals.taxPercent,
+    vatAmount: totals.vatAmount,
+    vatPercent: totals.vatPercent,
+    discountAmount: totals.discountAmount,
+    total: totals.total,
     lines,
     note: input.queued
       ? "Offline sale - will sync when the system is back online."
@@ -106,6 +159,10 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
+function summaryRow(label: string, value: number) {
+  return `<div class="row"><span>${escapeHtml(label)}</span><span>${escapeHtml(formatPrice(value))}</span></div>`;
+}
+
 function buildReceiptHtml(receipt: PosReceiptData) {
   const rows = receipt.lines
     .map((line) => {
@@ -121,6 +178,11 @@ function buildReceiptHtml(receipt: PosReceiptData) {
       </tr>`;
     })
     .join("");
+
+  const taxLabel =
+    receipt.taxPercent > 0 ? `Tax (${receipt.taxPercent}%)` : "Tax";
+  const vatLabel =
+    receipt.vatPercent > 0 ? `VAT (${receipt.vatPercent}%)` : "VAT";
 
   return `<!DOCTYPE html>
 <html>
@@ -144,7 +206,8 @@ function buildReceiptHtml(receipt: PosReceiptData) {
     td { padding: 8px 0; vertical-align: top; }
     .right { text-align: right; white-space: nowrap; }
     .name { font-weight: 600; }
-    .total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; }
+    .row { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; font-size: 13px; }
+    .total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-top: 8px; }
     .foot { margin-top: 18px; text-align: center; }
     @media print {
       body { padding: 0; }
@@ -163,6 +226,14 @@ function buildReceiptHtml(receipt: PosReceiptData) {
     <div class="rule"></div>
     <table>${rows}</table>
     <div class="rule"></div>
+    ${summaryRow("Subtotal", receipt.subtotal)}
+    ${
+      receipt.discountAmount > 0
+        ? summaryRow("Discount", -receipt.discountAmount)
+        : ""
+    }
+    ${receipt.taxAmount > 0 ? summaryRow(taxLabel, receipt.taxAmount) : ""}
+    ${receipt.vatAmount > 0 ? summaryRow(vatLabel, receipt.vatAmount) : ""}
     <div class="total"><span>Total</span><span>${escapeHtml(formatPrice(receipt.total))}</span></div>
     ${
       receipt.note
@@ -215,7 +286,6 @@ export function printPosReceipt(receipt: PosReceiptData) {
       frameWindow.focus();
       frameWindow.print();
     } finally {
-      // Give the print dialog a moment, then remove the iframe.
       window.setTimeout(cleanup, 1000);
     }
   };

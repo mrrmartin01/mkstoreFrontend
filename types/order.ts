@@ -119,6 +119,7 @@ export type Order = {
   subtotal: number;
   deliveryFee: number;
   taxAmount: number;
+  vatAmount: number;
   discountAmount: number;
   promoCode: string | null;
   clientSaleId: string | null;
